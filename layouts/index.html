@@ -1,0 +1,2 @@
+{{ define "main" }}<h1>{{ site.Title }}</h1><p>{{ site.Params.description }}</p>
+<h2>Latest stories</h2>{{ range first 20 (where site.RegularPages "Section" "posts") }}<p><a href="{{ .Permalink }}">{{ .Title }}</a> <small>{{ .Date.Format "Jan 2, 2006" }}</small></p>{{ else }}<p>New stories coming soon.</p>{{ end }}{{ end }}
