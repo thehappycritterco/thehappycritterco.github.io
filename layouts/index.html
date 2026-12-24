@@ -1,2 +1,3 @@
 {{ define "main" }}<h1>{{ site.Title }}</h1><p>{{ site.Params.description }}</p>
+<p><a href="/coloring-pages/"><strong>Free printable coloring pages for kids</strong></a>: twenty coloring pages to print at home, one free PDF, ages 3 to 8.</p>
 <h2>Latest stories</h2>{{ range first 20 (where site.RegularPages "Section" "posts") }}<p><a href="{{ .Permalink }}">{{ .Title }}</a> <small>{{ .Date.Format "Jan 2, 2006" }}</small></p>{{ else }}<p>New stories coming soon.</p>{{ end }}{{ end }}
