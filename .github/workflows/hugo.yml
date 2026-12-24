@@ -25,6 +25,20 @@ jobs:
         id: pages
       - name: Build
         run: hugo --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+      - name: Add Google Analytics tag
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          TAG = ('<script async src="https://www.googletagmanager.com/gtag/js?id=G-P1992N2PQQ"></script>'
+                 '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}'
+                 "gtag('js',new Date());gtag('config','G-P1992N2PQQ');</script>")
+          for p in sorted(pathlib.Path("public").rglob("*.html")):
+              html = p.read_text(encoding="utf-8")
+              if "G-P1992N2PQQ" in html or "</head>" not in html:
+                  continue
+              p.write_text(html.replace("</head>", TAG + "</head>", 1), encoding="utf-8")
+              print("tagged", p)
+          PY
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./public
